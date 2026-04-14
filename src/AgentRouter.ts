@@ -21,7 +21,17 @@ export class AgentRouter {
   }
 
   resolve(tier: Tier): ResolvedModel {
+    const claudeKey = this.getApiKey("claude");
+    const geminiKey = this.getApiKey("gemini");
     const modelId = this.routing[tier];
+
+    // API 키가 없으면 자동으로 LM Studio(로컬)로 폴백
+    if (modelId.startsWith("claude-") && !claudeKey) {
+      return { provider: "local", model: "local" };
+    }
+    if (modelId.startsWith("gemini-") && !geminiKey) {
+      return { provider: "local", model: "local" };
+    }
 
     if (modelId.startsWith("claude-")) {
       return { provider: "claude", model: modelId };
