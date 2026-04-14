@@ -15,7 +15,7 @@ export class BrainManager {
       return this.cache;
     }
 
-    const config = vscode.workspace.getConfiguration("videoConnect");
+    const config = vscode.workspace.getConfiguration("rudi");
     const repo = config.get<string>("brainRepo") ?? "";
     const token = config.get<string>("githubToken") ?? "";
 

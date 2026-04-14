@@ -1,7 +1,7 @@
 {
-  "name": "video-connect",
-  "displayName": "Video Connect — 나만의 AI + 영상 자동화",
-  "description": "VS Code 사이드바에서 AI 채팅 + 영상 자동화 파이프라인을 실행하는 개인 AI 비서",
+  "name": "rudi-ai",
+  "displayName": "RUDI — Reliable Universal Data Interface",
+  "description": "나만의 AI 비서 루디 — VS Code 사이드바에서 AI 채팅 + 영상 자동화 파이프라인",
   "version": "1.0.0",
   "publisher": "rudals226",
   "engines": {
@@ -14,51 +14,51 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "videoConnect",
-          "title": "Video Connect",
-          "icon": "$(device-camera-video)"
+          "id": "rudi",
+          "title": "RUDI",
+          "icon": "$(hubot)"
         }
       ]
     },
     "views": {
-      "videoConnect": [
+      "rudi": [
         {
           "type": "webview",
-          "id": "videoConnect.sidebar",
-          "name": "내 영상 에이전트"
+          "id": "rudi.sidebar",
+          "name": "루디 (RUDI)"
         }
       ]
     },
     "commands": [
       {
-        "command": "videoConnect.openPanel",
-        "title": "Video Connect: 패널 열기"
+        "command": "rudi.openPanel",
+        "title": "RUDI: 패널 열기"
       }
     ],
     "configuration": {
-      "title": "Video Connect",
+      "title": "RUDI",
       "properties": {
-        "videoConnect.claudeApiKey": {
+        "rudi.claudeApiKey": {
           "type": "string",
           "default": "",
           "description": "Anthropic Claude API 키"
         },
-        "videoConnect.geminiApiKey": {
+        "rudi.geminiApiKey": {
           "type": "string",
           "default": "",
           "description": "Google Gemini API 키"
         },
-        "videoConnect.githubToken": {
+        "rudi.githubToken": {
           "type": "string",
           "default": "",
           "description": "GitHub Token (Second Brain 접근용)"
         },
-        "videoConnect.brainRepo": {
+        "rudi.brainRepo": {
           "type": "string",
           "default": "rudals226/my-brain",
           "description": "Second Brain GitHub 레포지토리 (owner/repo)"
         },
-        "videoConnect.localAiUrl": {
+        "rudi.localAiUrl": {
           "type": "string",
           "default": "http://127.0.0.1:1234",
           "description": "LM Studio 서버 URL"

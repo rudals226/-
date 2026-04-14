@@ -33,7 +33,7 @@ export class AgentRouter {
   }
 
   getApiKey(provider: Provider): string {
-    const config = vscode.workspace.getConfiguration("videoConnect");
+    const config = vscode.workspace.getConfiguration("rudi");
     switch (provider) {
       case "claude":
         return config.get<string>("claudeApiKey") ?? "";
@@ -45,7 +45,7 @@ export class AgentRouter {
   }
 
   getLocalUrl(): string {
-    const config = vscode.workspace.getConfiguration("videoConnect");
+    const config = vscode.workspace.getConfiguration("rudi");
     return config.get<string>("localAiUrl") ?? "http://127.0.0.1:1234";
   }
 }

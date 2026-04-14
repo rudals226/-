@@ -17,7 +17,7 @@ export interface LoreEntry {
 
 export class LoreManager {
   async save(entry: LoreEntry): Promise<void> {
-    const config = vscode.workspace.getConfiguration("videoConnect");
+    const config = vscode.workspace.getConfiguration("rudi");
     const repo = config.get<string>("brainRepo") ?? "";
     const token = config.get<string>("githubToken") ?? "";
 
